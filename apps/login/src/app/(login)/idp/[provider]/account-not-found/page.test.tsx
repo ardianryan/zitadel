@@ -6,6 +6,8 @@ import Page from "./page";
 vi.mock("@/lib/server/zitadel", () => ({
   getBrandingSettings: vi.fn(async () => ({})),
   getDefaultOrg: vi.fn(async () => null),
+  getOrgById: vi.fn(async () => null),
+  getLegalAndSupportSettings: vi.fn(async () => null),
 }));
 
 vi.mock("@/lib/server/service-url", () => ({
@@ -14,6 +16,7 @@ vi.mock("@/lib/server/service-url", () => ({
 
 vi.mock("next-intl/server", () => ({
   getTranslations: vi.fn(async () => (key: string) => key),
+  getLocale: vi.fn(async () => "id"),
 }));
 
 vi.mock("next/headers", () => ({
@@ -29,13 +32,13 @@ function findLinks(node: ReactNode): { href: string }[] {
 const render = (searchParams: Record<string, string>) => Page({ searchParams: Promise.resolve(searchParams) });
 
 describe("account-not-found page", () => {
-  test("renders no back link for an external postErrorRedirectUrl", async () => {
+  test("falls back to /loginname for an external postErrorRedirectUrl", async () => {
     const links = findLinks(await render({ postErrorRedirectUrl: "https://evil.example" }));
-    expect(links).toEqual([]);
+    expect(links.map((l) => l.href)).toEqual(["/loginname"]);
   });
 
-  test("renders no back link without postErrorRedirectUrl", async () => {
-    expect(findLinks(await render({}))).toEqual([]);
+  test("falls back to /loginname without postErrorRedirectUrl", async () => {
+    expect(findLinks(await render({})).map((l) => l.href)).toEqual(["/loginname"]);
   });
 
   test("renders the back link for /loginname", async () => {

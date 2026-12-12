@@ -29,13 +29,13 @@ function findLinks(node: ReactNode): { href: string }[] {
 const render = (searchParams: Record<string, string>) => Page({ searchParams: Promise.resolve(searchParams) });
 
 describe("registration-failed page", () => {
-  test("renders no back link for an external postErrorRedirectUrl", async () => {
+  test("falls back to /loginname for an external postErrorRedirectUrl", async () => {
     const links = findLinks(await render({ postErrorRedirectUrl: "https://evil.example" }));
-    expect(links).toEqual([]);
+    expect(links.map((l) => l.href)).toEqual(["/loginname"]);
   });
 
-  test("renders no back link without postErrorRedirectUrl", async () => {
-    expect(findLinks(await render({}))).toEqual([]);
+  test("falls back to /loginname without postErrorRedirectUrl", async () => {
+    expect(findLinks(await render({})).map((l) => l.href)).toEqual(["/loginname"]);
   });
 
   test("renders the back link for /loginname", async () => {
