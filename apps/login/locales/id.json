@@ -506,6 +506,14 @@
     "noDeviceRequest": "Permintaan otorisasi perangkat tidak ditemukan.",
     "unknownContext": "Konteks login tidak valid atau telah kadaluarsa. Silakan mulai ulang login Anda.",
     "sessionExpired": "Sesi Anda telah kedaluwarsa atau memerlukan autentikasi ulang. Silakan masuk kembali.",
+    "sessionResolution": {
+      "cookieMissing": "Sesi peramban yang diperlukan untuk melanjutkan tidak ditemukan. Silakan mulai ulang proses masuk.",
+      "cookieInvalid": "Sesi peramban Anda sudah tidak valid. Silakan mulai ulang proses masuk.",
+      "entryNotFound": "Sesi masuk untuk akun ini sudah tidak tersedia. Silakan masuk kembali.",
+      "sessionNotFound": "Sesi masuk ini telah berakhir atau kedaluwarsa. Silakan masuk kembali.",
+      "lookupFailed": "Kami tidak dapat memverifikasi sesi masuk Anda. Silakan coba lagi.",
+      "restart": "Mulai ulang proses masuk"
+    },
     "failedLoading": "Gagal memuat data. Silakan coba lagi.",
     "tryagain": "Coba Lagi",
     "couldNotContinueSession": "Tidak dapat melanjutkan sesi - informasi pengguna tidak ditemukan",

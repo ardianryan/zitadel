@@ -1,6 +1,7 @@
 "use client";
 
 import { clearSession } from "@/lib/actions/session";
+import { useSettledAction } from "@/lib/settled-action";
 import { ArrowLeftIcon, ArrowRightOnRectangleIcon } from "@heroicons/react/24/outline";
 import { timestampDate } from "@zitadel/client";
 import { Session } from "@zitadel/proto/zitadel/session/v2/session_pb";
@@ -30,6 +31,7 @@ export function SessionsClearList({
   const [error, setError] = useState<string | null>(null);
   const [clearingAll, setClearingAll] = useState(false);
   const router = useRouter();
+  const runAction = useSettledAction();
   const tError = useTranslations("error");
   const tLogout = useTranslations("logout");
 
@@ -42,7 +44,7 @@ export function SessionsClearList({
     if (sessionIdToBeCleared) {
       let clearError: string | undefined;
       try {
-        const clearSessionResponse = await clearSession({ sessionId: sessionIdToBeCleared });
+        const clearSessionResponse = await runAction(() => clearSession({ sessionId: sessionIdToBeCleared }));
         if (clearSessionResponse && "error" in clearSessionResponse) {
           clearError = clearSessionResponse.error;
         }
@@ -71,7 +73,7 @@ export function SessionsClearList({
     } else {
       console.warn(`No session found for login hint: ${logoutHint}`);
     }
-  }, [logoutHint, sessions, postLogoutRedirectUri, referer, organization, router, tError]);
+  }, [logoutHint, sessions, postLogoutRedirectUri, referer, organization, router, runAction, tError]);
 
   useEffect(() => {
     if (logoutHint) {

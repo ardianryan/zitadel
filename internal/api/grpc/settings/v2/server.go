@@ -11,8 +11,7 @@ import (
 	"github.com/zitadel/zitadel/internal/api/authz"
 	"github.com/zitadel/zitadel/internal/api/grpc/server"
 	"github.com/zitadel/zitadel/internal/command"
-	"github.com/zitadel/zitadel/internal/config/systemdefaults"
-	"github.com/zitadel/zitadel/internal/domain"
+	"github.com/zitadel/zitadel/internal/notification/channels/smtp"
 	"github.com/zitadel/zitadel/internal/query"
 	"github.com/zitadel/zitadel/pkg/grpc/settings/v2"
 	"github.com/zitadel/zitadel/pkg/grpc/settings/v2/settingsconnect"
@@ -21,26 +20,23 @@ import (
 var _ settingsconnect.SettingsServiceHandler = (*Server)(nil)
 
 type Server struct {
-	systemDefaults systemdefaults.SystemDefaults
-	command        *command.Commands
-	query          *query.Queries
-
-	checkPermission domain.PermissionCheck
+	command         *command.Commands
+	query           *query.Queries
 	assetsAPIDomain func(context.Context) string
+	// smtpRules are the operator rules restricting email providers
+	smtpRules smtp.Rules
 }
 
 func CreateServer(
-	systemDefaults systemdefaults.SystemDefaults,
 	command *command.Commands,
 	query *query.Queries,
-	checkPermission domain.PermissionCheck,
+	smtpRules smtp.Rules,
 ) *Server {
 	return &Server{
-		systemDefaults:  systemDefaults,
 		command:         command,
 		query:           query,
-		checkPermission: checkPermission,
 		assetsAPIDomain: assets.AssetAPI(),
+		smtpRules:       smtpRules,
 	}
 }
 
